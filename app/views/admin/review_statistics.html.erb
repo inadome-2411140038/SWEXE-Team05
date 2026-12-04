@@ -1,0 +1,174 @@
+<h1>観光スポット別レビュー集計</h1>
+
+<p><%= link_to "レビュー管理に戻る", admin_reviews_path %></p>
+<p><%= link_to "管理者トップページに戻る", admin_index_path %></p>
+
+<hr>
+
+<h2>全体の集計</h2>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>レビュー総数</th>
+      <th>全体の平均評価</th>
+      <th>レビュー投稿済みスポット</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td><%= @total_reviews %>件</td>
+
+      <td>
+        <% if @average_rating %>
+          <%= number_with_precision(@average_rating, precision: 2) %> / 5
+        <% else %>
+          未評価
+        <% end %>
+      </td>
+
+      <td>
+        <%= @reviewed_spots %> / <%= @total_spots %>件
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>観光スポット別の集計</h2>
+
+<%= form_with url: admin_review_statistics_path, method: :get do |f| %>
+  <div>
+    <%= f.label :category_id, "カテゴリ" %>
+
+    <%= f.collection_select :category_id,
+        @categories, :id, :name,
+        { include_blank: "すべて", selected: params[:category_id] } %>
+  </div>
+
+  <div>
+    <%= f.label :sort, "並び替え" %>
+
+    <%= f.select :sort,
+        options_for_select([
+          ["レビュー件数順", "count"],
+          ["平均評価順", "average"],
+          ["高評価率順", "high_rate"],
+          ["低評価率順", "low_rate"]
+        ], params[:sort]) %>
+  </div>
+
+  <%= f.submit "表示" %>
+  <%= link_to "絞り込み解除", admin_review_statistics_path %>
+<% end %>
+
+<p>表示スポット数：<%= @statistics.size %>件</p>
+
+<p>高評価：★4・★5 ／ 低評価：★1・★2</p>
+
+<% if @statistics.any? %>
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>スポット名</th>
+        <th>カテゴリ</th>
+        <th>平均評価</th>
+        <th>レビュー件数</th>
+        <th>高評価率</th>
+        <th>低評価率</th>
+        <th>レビュー一覧</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @statistics.each do |stat| %>
+        <tr>
+          <td>
+            <%= link_to stat[:spot].name, spot_path(stat[:spot]) %>
+          </td>
+
+          <td>
+            <%= stat[:spot].category.name %>
+          </td>
+
+          <td>
+            <% if stat[:average] %>
+              ★ <%= number_with_precision(stat[:average], precision: 2) %>
+            <% else %>
+              未評価
+            <% end %>
+          </td>
+
+          <td><%= stat[:count] %>件</td>
+
+          <td>
+            <% if stat[:high_rate] %>
+              <%= number_with_precision(stat[:high_rate], precision: 1) %>%
+            <% else %>
+              -
+            <% end %>
+          </td>
+
+          <td>
+            <% if stat[:low_rate] %>
+              <%= number_with_precision(stat[:low_rate], precision: 1) %>%
+            <% else %>
+              -
+            <% end %>
+          </td>
+
+          <td>
+            <%= link_to "確認",
+                admin_reviews_path(spot_id: stat[:spot].id) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h2>評価の分布</h2>
+
+  <% colors = ["#d9534f", "#f0ad4e", "#e0c34c", "#8bc34a", "#4caf50"] %>
+
+  <% @statistics.each do |stat| %>
+    <h3><%= stat[:spot].name %>（<%= stat[:count] %>件）</h3>
+
+    <% if stat[:count] > 0 %>
+      <% 5.downto(1) do |rating| %>
+
+        <% count = stat[:rating_counts][rating - 1] %>
+        <% rate = count.to_f / stat[:count] * 100 %>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+
+          <span style="width: 40px;">
+            ★<%= rating %>
+          </span>
+
+          <div style="width: 250px; max-width: 50%; height: 20px; background-color: #eeeeee;">
+            <div style="width: <%= rate %>%; height: 20px; background-color: <%= colors[rating - 1] %>;">
+            </div>
+          </div>
+
+          <span>
+            <%= count %>件
+            （<%= number_with_precision(rate, precision: 1) %>%）
+          </span>
+
+        </div>
+
+      <% end %>
+    <% else %>
+      <p>レビューはまだ投稿されていません。</p>
+    <% end %>
+
+    <hr>
+  <% end %>
+
+<% else %>
+  <p>該当する観光スポットはありません。</p>
+<% end %>

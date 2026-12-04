@@ -1,24 +1,112 @@
 <h1>レビュー管理</h1>
 
+<p><%= notice %></p>
+<p><%= alert %></p>
+
 <p><%= link_to "管理者トップページに戻る", admin_index_path %></p>
+
+<hr>
+
+<h2>レビュー集計</h2>
+
+<p>観光スポットごとの平均評価やレビュー件数、評価傾向を確認できます。</p>
+
+<p>
+  <%= link_to "観光スポット別レビュー集計を見る", admin_review_statistics_path %>
+</p>
 
 <hr>
 
 <h2>投稿済みレビュー一覧</h2>
 
-<p>レビュー管理機能は現在準備中です。</p>
+<%= form_with url: admin_reviews_path, method: :get do |f| %>
+  <div>
+    <%= f.label :keyword, "スポット名" %>
+    <%= f.text_field :keyword,
+        value: params[:keyword],
+        placeholder: "漢字・ひらがなで検索" %>
+  </div>
 
-<table>
-  <thead>
-    <tr>
-      <th>スポット名</th>
-      <th>評価</th>
-      <th>コメント</th>
-      <th>投稿日時</th>
-      <th>操作</th>
-    </tr>
-  </thead>
+  <div>
+    <%= f.label :spot_id, "観光スポット" %>
+    <%= f.collection_select :spot_id, @spots, :id, :name,
+        { include_blank: "すべて", selected: params[:spot_id] } %>
+  </div>
 
-  <tbody>
-  </tbody>
-</table>
+  <div>
+    <%= f.label :rating, "評価" %>
+    <%= f.select :rating,
+        options_for_select([
+          ["すべて", ""],
+          ["★5", "5"],
+          ["★4", "4"],
+          ["★3", "3"],
+          ["★2", "2"],
+          ["★1", "1"]
+        ], params[:rating]) %>
+  </div>
+
+  <div>
+    <%= f.label :sort, "並び替え" %>
+    <%= f.select :sort,
+        options_for_select([
+          ["投稿日時（新しい順）", "newest"],
+          ["投稿日時（古い順）", "oldest"],
+          ["評価（高い順）", "rating_high"],
+          ["評価（低い順）", "rating_low"]
+        ], params[:sort]) %>
+  </div>
+
+  <%= f.submit "検索" %>
+  <%= link_to "検索解除", admin_reviews_path %>
+<% end %>
+
+<hr>
+
+<p>レビュー総数：<%= @total_count %>件</p>
+<p>検索結果：<%= @result_count %>件</p>
+
+<hr>
+
+<% if @reviews.any? %>
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>スポット名</th>
+        <th>評価</th>
+        <th>コメント</th>
+        <th>投稿日時</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @reviews.each do |review| %>
+        <tr>
+          <td>
+            <%= link_to review.spot.name, spot_path(review.spot) %>
+          </td>
+
+          <td>
+            <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
+            （<%= review.rating %>/5）
+          </td>
+
+          <td>
+            <%= simple_format(review.comment) %>
+          </td>
+
+          <td>
+            <%= review.created_at.localtime.strftime("%Y/%m/%d %H:%M") %>
+          </td>
+
+          <td>
+            <%= link_to "削除", admin_delete_review_path(review.id) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>該当するレビューはありません。</p>
+<% end %>

@@ -19,6 +19,8 @@ Rails.application.routes.draw do
   get "admin/spots", to: "admin#spots", as: :admin_spots
   get "admin/reviews", to: "admin#reviews", as: :admin_reviews
 
+  get "admin/review_statistics", to: "admin#review_statistics", as: :admin_review_statistics
+
   get "admin/new", to: "admin#new", as: :admin_new
   post "admin/create", to: "admin#create", as: :admin_create
 
@@ -29,6 +31,13 @@ Rails.application.routes.draw do
   delete "admin/destroy/:id", to: "admin#destroy", as: :admin_destroy
 
   delete "admin/delete_image/:id", to: "admin#delete_image", as: :admin_delete_image
+
+  delete "admin/delete_sub_image/:id/:image_id",
+         to: "admin#delete_sub_image",
+         as: :admin_delete_sub_image
+
+  get "admin/delete_review/:id", to: "admin#delete_review", as: :admin_delete_review
+  delete "admin/destroy_review/:id", to: "admin#destroy_review", as: :admin_destroy_review
 
   get "up" => "rails/health#show", as: :rails_health_check
 end

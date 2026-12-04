@@ -1,14 +1,19 @@
 <h1>観光スポットの新規登録</h1>
 
 <% if @spot.errors.any? %>
-  <ul>
-    <% @spot.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-  </ul>
+  <div>
+    <h3>入力内容を確認してください</h3>
+
+    <ul>
+      <% @spot.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
 <% end %>
 
 <%= form_with model: @spot, url: admin_create_path do |f| %>
+
   <div>
     <%= f.label :name, "スポット名" %>
     <%= f.text_field :name %>
@@ -26,7 +31,10 @@
 
   <div>
     <%= f.label :category_id, "カテゴリ" %>
-    <%= f.collection_select :category_id, @categories, :id, :name, { prompt: "カテゴリを選択してください" } %>
+
+    <%= f.collection_select :category_id,
+        @categories, :id, :name,
+        { prompt: "カテゴリを選択してください" } %>
   </div>
 
   <div>
@@ -34,14 +42,35 @@
     <%= f.label :recommended, "おすすめ観光地にする" %>
   </div>
 
+  <hr>
+
+  <h2>メイン画像</h2>
+
   <div>
-    <%= f.label :image, "画像" %>
+    <p>一覧ページなどで使用する代表画像を登録してください。</p>
+
     <%= f.file_field :image, accept: "image/*" %>
   </div>
 
+  <hr>
+
+  <h2>追加画像</h2>
+
   <div>
-    <%= f.submit "登録する" %>
+    <p>観光スポットの追加画像を登録できます。</p>
+    <p>複数の画像を同時に選択できます。</p>
+
+    <%= f.file_field :sub_images,
+        multiple: true,
+        accept: "image/*" %>
   </div>
+
+  <hr>
+
+  <%= f.submit "登録する" %>
+
 <% end %>
 
-<p><%= link_to "観光スポット管理に戻る", admin_spots_path %></p>
+<p>
+  <%= link_to "観光スポット管理に戻る", admin_spots_path %>
+</p>

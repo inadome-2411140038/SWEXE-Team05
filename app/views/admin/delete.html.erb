@@ -2,21 +2,85 @@
 
 <p>以下の観光スポットを削除しますか？</p>
 
+<hr>
+
 <h2><%= @spot.name %></h2>
 
-<p>ひらがな：<%= @spot.name_kana %></p>
-<p>カテゴリ：<%= @spot.category.name %></p>
-<p>おすすめ：<%= @spot.recommended ? "あり" : "なし" %></p>
+<p>
+  ひらがな：
+  <%= @spot.name_kana %>
+</p>
 
-<p><%= @spot.description %></p>
+<p>
+  カテゴリ：
+  <%= @spot.category.name %>
+</p>
+
+<p>
+  おすすめ観光地：
+  <%= @spot.recommended ? "はい" : "いいえ" %>
+</p>
+
+<h3>説明</h3>
+
+<%= simple_format(@spot.description) %>
+
+<hr>
+
+<h3>メイン画像</h3>
 
 <% if @spot.image.attached? %>
-  <%= image_tag @spot.image, width: 200 %>
+
+  <%= image_tag @spot.image, width: 250 %>
+
+<% else %>
+
+  <p>メイン画像は登録されていません。</p>
+
 <% end %>
+
+<hr>
+
+<h3>追加画像</h3>
+
+<p>登録枚数：<%= @spot.sub_images.count %>枚</p>
+
+<% if @spot.sub_images.attached? %>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+
+    <% @spot.sub_images.each do |image| %>
+
+      <%= image_tag image,
+          style: "width: 200px; height: 150px; object-fit: cover;" %>
+
+    <% end %>
+
+  </div>
+
+<% else %>
+
+  <p>追加画像は登録されていません。</p>
+
+<% end %>
+
+<hr>
+
+<p>
+  この観光スポットに登録されている画像とレビューも削除されます。
+</p>
+
+<p>レビュー件数：<%= @spot.reviews.count %>件</p>
 
 <%= button_to "削除する",
     admin_destroy_path(@spot.id),
     method: :delete,
-    form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+    form: {
+      data: {
+        turbo_confirm: "本当に削除しますか？"
+      }
+    } %>
 
-<p><%= link_to "キャンセル", admin_spots_path %></p>
+<p>
+  <%= link_to "キャンセル", admin_spots_path %>
+</p>
