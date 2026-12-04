@@ -15,6 +15,14 @@ class SpotsController < ApplicationController
   def show
     @spot = Spot.find(params[:id])
     @reviews = @spot.reviews.order(created_at: :desc)
-    @review = @spot.reviews.build
+
+    # 詳細ページへの移動元によって戻り先を変更
+    if params[:from] == "home"
+      @back_path = root_path
+      @back_label = "トップページ"
+    else
+      @back_path = spots_path
+      @back_label = "観光スポット一覧"
+    end
   end
 end

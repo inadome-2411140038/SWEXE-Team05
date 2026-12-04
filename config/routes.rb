@@ -2,9 +2,10 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :spots, only: [:index, :show] do
-    resources :reviews, only: [:create] do
+    resources :reviews, only: [:new, :create] do
       collection do
         post :confirm
+        post :edit
         get :completed
       end
     end

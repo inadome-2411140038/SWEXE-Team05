@@ -3,23 +3,19 @@
 
     <div class="spot-detail-container">
 
-      <!-- 確認画面タイトル -->
       <h1>レビュー内容の確認</h1>
 
-      <!-- 観光地名 -->
       <p>
         観光地：
         <%= @spot.name %>
       </p>
 
-      <!-- 評価 -->
       <p>
         評価：
         <%= "★" * @review.rating %><%= "☆" * (5 - @review.rating) %>
         （<%= @review.rating %> / 5）
       </p>
 
-      <!-- コメント -->
       <h2>コメント</h2>
 
       <div class="review-comment">
@@ -39,9 +35,18 @@
       <% end %>
 
       <!-- 入力画面に戻る -->
-      <div class="spot-detail-back">
-        <%= link_to "入力画面に戻る", spot_path(@spot) %>
-      </div>
+      <%= form_with url: edit_spot_reviews_path(@spot),
+                    scope: :review,
+                    method: :post,
+                    local: true,
+                    data: { turbo: false } do |f| %>
+
+        <%= f.hidden_field :rating, value: @review.rating %>
+        <%= f.hidden_field :comment, value: @review.comment %>
+
+        <%= f.submit "入力内容を修正する" %>
+
+      <% end %>
 
     </div>
 

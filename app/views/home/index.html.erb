@@ -35,12 +35,26 @@
       </div>
 
       <div class="category-list">
+        <% category_images = {
+          "自然・絶景" => "三段峡.jpg",
+          "歴史・文化" => "たけはら町並み保存地区.jpg",
+          "神社・寺院" => "広島東照宮.jpg",
+          "グルメ" => "広島お好み焼き.jpg",
+          "レジャー・体験" => "大久野島.jpg"
+        } %>
+
         <% @categories.each do |category| %>
+          <% image_name = category_images[category.name] %>
+
           <%= link_to spots_path(category_id: category.id),
-              class: "category-card" do %>
-            <span>📍</span>
-            <h3><%= category.name %></h3>
-            <p><%= category.name %>の観光地を探す</p>
+              class: "category-card",
+              style: "background-image: url('#{asset_path("categories/#{image_name}")}')" do %>
+
+            <div class="category-card-overlay">
+              <h3><%= category.name %></h3>
+              <p><%= category.name %>の観光地を探す</p>
+            </div>
+
           <% end %>
         <% end %>
       </div>
@@ -73,7 +87,9 @@
                   カテゴリー：<%= spot.category.name %>
                 </p>
                 <p><%= spot.description %></p>
-                <%= link_to "詳細を見る →", spot_path(spot) %>
+
+                <!-- トップページから移動したことを判定する -->
+                <%= link_to "詳細を見る →", spot_path(spot, from: "home") %>
               </div>
             </article>
           <% end %>

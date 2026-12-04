@@ -1,0 +1,57 @@
+<div class="spot-detail-page">
+  <main class="main-content">
+
+    <div class="spot-detail-container">
+
+      <h1>レビューを投稿する</h1>
+
+      <p>
+        観光地：
+        <%= @spot.name %>
+      </p>
+
+      <%= form_with model: [@spot, @review],
+                    url: confirm_spot_reviews_path(@spot),
+                    method: :post,
+                    local: true,
+                    data: { turbo: false } do |f| %>
+
+        <% if @review.errors.any? %>
+          <div class="review-errors">
+            <p>入力内容を確認してください。</p>
+
+            <% @review.errors.full_messages.each do |message| %>
+              <p><%= message %></p>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="review-form-field">
+          <%= f.label :rating, "評価" %>
+
+          <%= f.select :rating,
+              [["5（最高）", 5], ["4", 4], ["3", 3], ["2", 2], ["1", 1]],
+              { prompt: "評価を選択してください" },
+              { required: true } %>
+        </div>
+
+        <div class="review-form-field">
+          <%= f.label :comment, "コメント" %>
+
+          <%= f.text_area :comment,
+              rows: 4,
+              required: true %>
+        </div>
+
+        <%= f.submit "入力内容を確認する" %>
+
+      <% end %>
+
+      <div class="spot-detail-back">
+        <%= link_to "観光スポット詳細に戻る", spot_path(@spot) %>
+      </div>
+
+    </div>
+
+  </main>
+</div>

@@ -647,3 +647,576 @@ a {
     font-size: 20px;
   }
 }
+
+
+/* ========================================
+   トップページ UI改善
+======================================== */
+
+/* メインビジュアル */
+.top-page .hero {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  background-color: #245f87;
+}
+
+.top-page .hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.top-page .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 35, 60, 0.7),
+    rgba(0, 35, 60, 0.25),
+    rgba(0, 35, 60, 0.05)
+  );
+}
+
+.top-page .hero-message {
+  z-index: 1;
+  top: 50%;
+  left: max(7%, calc((100% - 1200px) / 2));
+  transform: translateY(-50%);
+  max-width: 700px;
+}
+
+.top-page .hero-message p {
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.top-page .hero-message h1 {
+  font-size: clamp(30px, 4.5vw, 58px);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.top-page .hero-message span {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* メインコンテンツ */
+.top-page .main-content {
+  max-width: 1200px;
+  padding: 0 28px;
+}
+
+/* セクション共通見出し */
+.top-page .section-heading {
+  margin-bottom: 35px;
+}
+
+.top-page .section-heading h2,
+.top-page .search-section h2 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #245f87;
+  letter-spacing: 0.04em;
+}
+
+.top-page .section-heading p,
+.top-page .search-section p {
+  margin: 0;
+  color: #687782;
+  line-height: 1.8;
+}
+
+/* 検索エリア */
+.top-page .search-section {
+  margin: 0 auto;
+  padding: 75px 20px;
+  border-bottom: none;
+}
+
+.top-page .search-box {
+  max-width: 720px;
+  margin-top: 30px;
+  border: 1px solid #cbdde8;
+  border-radius: 50px;
+  background-color: #fff;
+  box-shadow: 0 5px 20px rgba(36, 95, 135, 0.09);
+}
+
+.top-page .search-box input[type="text"] {
+  padding: 17px 24px;
+  background: transparent;
+}
+
+.top-page .search-box input[type="submit"] {
+  padding: 0 35px;
+  border: none;
+  background-color: #287eae;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.top-page .search-box input[type="submit"]:hover {
+  background-color: #1c628b;
+}
+
+/* ジャンル検索 */
+.top-page .category-section {
+  padding: 70px 0;
+  border-bottom: none;
+}
+
+.top-page .category-list {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.top-page .category-card {
+  position: relative;
+  padding: 32px 20px;
+  border: 1px solid #e0eaf0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(36, 95, 135, 0.05);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.top-page .category-card:hover {
+  transform: translateY(-5px);
+  border-color: #b6d4e5;
+  background-color: #f7fbfd;
+  box-shadow: 0 8px 22px rgba(36, 95, 135, 0.12);
+}
+
+.top-page .category-card span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color: #e9f3f8;
+  font-size: 26px;
+}
+
+.top-page .category-card h3 {
+  margin-top: 18px;
+  font-size: 19px;
+}
+
+.top-page .category-card p {
+  line-height: 1.7;
+}
+
+/* おすすめ観光地 */
+.top-page .spots-section {
+  padding: 70px 0;
+  border-bottom: none;
+}
+
+.top-page .spot-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.top-page .spot-card {
+  border: 1px solid #e2eaf0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(36, 95, 135, 0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.top-page .spot-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(36, 95, 135, 0.13);
+}
+
+.top-page .spot-info {
+  padding: 22px;
+}
+
+.top-page .spot-info h3 {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.top-page .spot-info p {
+  color: #596873;
+}
+
+.top-page .spot-info a {
+  display: inline-block;
+  margin-top: 15px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #287eae;
+  transition: color 0.2s;
+}
+
+.top-page .spot-info a:hover {
+  color: #174f73;
+}
+
+/* もっと見るボタン */
+.top-page .more-button {
+  margin-top: 45px;
+}
+
+.top-page .more-button a {
+  padding: 15px 42px;
+  border-radius: 30px;
+  transition: 0.2s;
+}
+
+.top-page .more-button a:hover {
+  background-color: #1c628b;
+  border-color: #1c628b;
+}
+
+/* サイト紹介 */
+.top-page .about-section {
+  margin: 65px 0;
+  padding: 60px 35px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #edf6fa, #f7fbfd);
+}
+
+.top-page .about-section h2 {
+  margin-top: 0;
+  font-size: 27px;
+}
+
+.top-page .about-section p {
+  max-width: 750px;
+  margin: 20px auto 0;
+  line-height: 2.2;
+}
+
+/* トップページのスマートフォン対応 */
+@media (max-width: 768px) {
+  .top-page .hero {
+    height: 380px;
+  }
+
+  .top-page .hero-message {
+    left: 6%;
+    right: 6%;
+  }
+
+  .top-page .hero-message h1 {
+    font-size: 30px;
+  }
+
+  .top-page .hero-message p {
+    font-size: 14px;
+  }
+
+  .top-page .hero-message span {
+    font-size: 13px;
+  }
+
+  .top-page .main-content {
+    padding: 0 18px;
+  }
+
+  .top-page .section-heading h2,
+  .top-page .search-section h2 {
+    font-size: 24px;
+  }
+
+  .top-page .category-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .top-page .category-card {
+    padding: 24px 12px;
+  }
+
+  .top-page .spot-list {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .top-page .search-section {
+    padding: 50px 5px;
+  }
+
+  .top-page .search-box {
+    border-radius: 10px;
+  }
+
+  .top-page .search-box input[type="submit"] {
+    padding: 0 20px;
+  }
+
+  .top-page .about-section {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .top-page .hero {
+    height: 320px;
+  }
+
+  .top-page .category-list {
+    grid-template-columns: 1fr;
+  }
+
+  .top-page .hero-message h1 {
+    font-size: 25px;
+  }
+}
+
+/* トップページの検索欄 */
+.top-page .search-box {
+  display: flex;
+  width: 100%;
+  max-width: 720px;
+  overflow: hidden;
+  border-radius: 50px;
+}
+
+.top-page .search-box input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.top-page .search-box input[type="submit"] {
+  flex: 0 0 110px;
+  width: 110px;
+  padding: 0 15px;
+}
+
+/* ========================================
+   ジャンルカード 背景画像
+======================================== */
+
+.top-page .category-card {
+  position: relative;
+  min-height: 210px;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(36, 95, 135, 0.12);
+
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.top-page .category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(36, 95, 135, 0.2);
+}
+
+.top-page .category-card-overlay {
+  width: 100%;
+  min-height: 210px;
+  padding: 25px 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background-color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+
+  transition: background-color 0.25s;
+}
+
+.top-page .category-card:hover .category-card-overlay {
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.top-page .category-card span {
+  margin: 0;
+}
+
+.top-page .category-card h3 {
+  margin: 12px 0 5px;
+  color: #245f87;
+  font-size: 19px;
+}
+
+.top-page .category-card p {
+  margin: 0;
+  color: #596873;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .top-page .category-card,
+  .top-page .category-card-overlay {
+    min-height: 170px;
+  }
+}
+
+.review-post-link {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.review-post-link a {
+  display: inline-block;
+  padding: 8px 18px;
+  background-color: #245f87;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.review-post-link a:hover {
+  background-color: #194969;
+}
+
+
+/* ========================================
+   観光スポット詳細：レビュー欄
+======================================== */
+
+.spot-reviews {
+  margin-top: 40px;
+  padding: 28px;
+  background-color: #f1f7fa;
+  border: 1px solid #cbdde8;
+  border-radius: 12px;
+}
+
+.spot-reviews h2 {
+  margin: 0 0 24px;
+  padding-left: 12px;
+  border-left: 4px solid #287eae;
+  color: #245f87;
+  font-size: 24px;
+}
+
+/* 通知メッセージ */
+.review-notice {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  background-color: #e5f3e9;
+  border-radius: 6px;
+  color: #28643b;
+}
+
+/* 平均評価 */
+.review-summary {
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  background-color: #fff;
+  border: 1px solid #dce6ed;
+  border-radius: 8px;
+}
+
+.review-average {
+  margin: 0;
+  color: #444;
+  font-size: 15px;
+}
+
+.review-average strong {
+  margin-left: 8px;
+  color: #245f87;
+  font-size: 28px;
+}
+
+.review-average span {
+  color: #666;
+}
+
+.review-count {
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.review-empty {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* レビュー一覧 */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-card {
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #dce6ed;
+  border-radius: 8px;
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.review-rating strong {
+  color: #e5a326;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.review-rating-number {
+  color: #777;
+  font-size: 13px;
+}
+
+.review-comment {
+  color: #444;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.review-comment p {
+  margin: 0;
+}
+
+.review-card small {
+  display: block;
+  margin-top: 14px;
+  color: #888;
+  font-size: 12px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 768px) {
+  .spot-reviews {
+    padding: 20px 15px;
+  }
+
+  .spot-reviews h2 {
+    font-size: 21px;
+  }
+
+  .review-card {
+    padding: 16px;
+  }
+}
