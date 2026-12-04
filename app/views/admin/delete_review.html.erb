@@ -1,0 +1,32 @@
+<h1>レビューの削除</h1>
+
+<p>以下のレビューを削除しますか？</p>
+
+<hr>
+
+<h2><%= @review.spot.name %></h2>
+
+<p>
+  評価：
+  <%= "★" * @review.rating %><%= "☆" * (5 - @review.rating) %>
+  （<%= @review.rating %>/5）
+</p>
+
+<h3>コメント</h3>
+
+<%= simple_format(@review.comment) %>
+
+<p>
+  投稿日時：
+  <%= @review.created_at.localtime.strftime("%Y/%m/%d %H:%M") %>
+</p>
+
+<hr>
+
+<p>削除したレビューは元に戻せません。</p>
+
+<%= button_to "削除する",
+    admin_destroy_review_path(@review.id),
+    method: :delete %>
+
+<p><%= link_to "キャンセル", admin_reviews_path %></p>
