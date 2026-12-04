@@ -1,8 +1,8 @@
 class Spot < ApplicationRecord
   has_one_attached :image
+  has_many_attached :sub_images
 
   belongs_to :category
-
   has_many :reviews, dependent: :destroy
 
   validates :name, presence: true
