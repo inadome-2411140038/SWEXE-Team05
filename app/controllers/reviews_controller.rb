@@ -1,4 +1,9 @@
 class ReviewsController < ApplicationController
+  def new
+    @spot = Spot.find(params[:spot_id])
+    @review = @spot.reviews.build
+  end
+
   def confirm
     @spot = Spot.find(params[:spot_id])
     @review = @spot.reviews.build(review_params)
@@ -6,9 +11,15 @@ class ReviewsController < ApplicationController
     if @review.valid?
       render :confirm
     else
-      @reviews = @spot.reviews.order(created_at: :desc)
-      render "spots/show", status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
+  end
+
+  def edit
+    @spot = Spot.find(params[:spot_id])
+    @review = @spot.reviews.build(review_params)
+
+    render :new
   end
 
   def create
@@ -18,8 +29,7 @@ class ReviewsController < ApplicationController
     if @review.save
       redirect_to completed_spot_reviews_path(@spot), status: :see_other
     else
-      @reviews = @spot.reviews.order(created_at: :desc)
-      render "spots/show", status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 

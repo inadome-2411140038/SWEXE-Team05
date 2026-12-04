@@ -1,11 +1,12 @@
+
 <div class="spot-detail-page">
   <main class="main-content">
 
     <div class="spot-detail-container">
 
-      <!-- 一覧に戻る -->
+      <!-- 元のページに戻る -->
       <div class="spot-detail-breadcrumb">
-        <%= link_to "← 観光スポット一覧に戻る", spots_path %>
+        <%= link_to "← #{@back_label}に戻る", @back_path %>
       </div>
 
       <!-- 観光スポット名 -->
@@ -44,26 +45,35 @@
         <% end %>
 
         <!-- 平均評価 -->
-        <% if @reviews.any? %>
-          <p class="review-average">
-            平均評価：
-            <strong>
-              <%= number_with_precision(@reviews.average(:rating), precision: 1) %>
-            </strong>
-            / 5（<%= @reviews.size %>件）
-          </p>
-        <% else %>
-          <p>まだレビューはありません。</p>
-        <% end %>
+        <div class="review-summary">
+          <% if @reviews.any? %>
+            <p class="review-average">
+              平均評価
+              <strong>
+                <%= number_with_precision(@reviews.average(:rating), precision: 1) %>
+              </strong>
+              <span>/ 5</span>
+            </p>
+            <p class="review-count">
+              <%= @reviews.size %>件のレビュー
+            </p>
+          <% else %>
+            <p class="review-empty">まだレビューはありません。</p>
+          <% end %>
+        </div>
 
         <!-- 保存済みレビュー一覧 -->
         <div class="review-list">
           <% @reviews.each do |review| %>
             <article class="review-card">
               <p class="review-rating">
-                評価：
-                <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
-                （<%= review.rating %> / 5）
+                <span>評価</span>
+                <strong>
+                  <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
+                </strong>
+                <span class="review-rating-number">
+                  <%= review.rating %> / 5
+                </span>
               </p>
 
               <div class="review-comment">
@@ -77,50 +87,17 @@
           <% end %>
         </div>
 
-        <!-- レビュー投稿フォーム -->
-        <h3>レビューを投稿する</h3>
+        <!-- レビュー投稿画面へのリンク -->
+        <div class="review-post-link">
+          <%= link_to "レビューを投稿する",
+              new_spot_review_path(@spot) %>
+        </div>
 
-        <%= form_with model: [@spot, @review],
-                      url: confirm_spot_reviews_path(@spot),
-                      method: :post,
-                      local: true,
-                      data: { turbo: false } do |f| %>
-
-          <% if @review.errors.any? %>
-            <div class="review-errors">
-              <p>入力内容を確認してください。</p>
-
-              <% @review.errors.full_messages.each do |message| %>
-                <p><%= message %></p>
-              <% end %>
-            </div>
-          <% end %>
-
-          <div class="review-form-field">
-            <%= f.label :rating, "評価" %>
-
-            <%= f.select :rating,
-                [["5（最高）", 5], ["4", 4], ["3", 3], ["2", 2], ["1", 1]],
-                { prompt: "評価を選択してください" },
-                { required: true } %>
-          </div>
-
-          <div class="review-form-field">
-            <%= f.label :comment, "コメント" %>
-
-            <%= f.text_area :comment,
-                rows: 4,
-                required: true %>
-          </div>
-
-          <%= f.submit "入力内容を確認する" %>
-
-        <% end %>
       </section>
 
-      <!-- 一覧に戻る -->
+      <!-- 元のページに戻る -->
       <div class="spot-detail-back">
-        <%= link_to "観光スポット一覧に戻る", spots_path %>
+        <%= link_to "← #{@back_label}に戻る", @back_path %>
       </div>
 
     </div>
