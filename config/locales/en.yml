@@ -1,10 +1,103 @@
+
 en:
+  category_names:
+    "自然・絶景": "Nature & Scenic Views"
+    "歴史・文化": "History & Culture"
+    "神社・寺院": "Shrines & Temples"
+    "グルメ": "Food & Cuisine"
+    "レジャー・体験": "Leisure & Experiences"
   site:
     title: "Discover Hiroshima!"
     home: "Home"
     spots: "Tourist Spots"
-    categories: "Explore by Category"
+    categories: "Recommended Spots"
     about: "About"
+    language: "Language"
     hero_title: "Discover the Hiroshima you haven't seen yet."
     hero_description: "Explore More of Hiroshima."
     hero_subtitle: "Discover new destinations beyond the popular tourist attractions."
+
+  home:
+    hero_image_alt: "Itsukushima Shrine and the Great Torii Gate on Miyajima"
+    search_title: "Find Tourist Spots in Hiroshima"
+    search_description: "Find places to visit by location or keyword."
+    search_placeholder: "Enter a place name or keyword"
+    search_button: "Search"
+    category_title: "Explore by Category"
+    category_description: "Discover tourist spots based on your interests."
+    category_search: "Explore %{category} spots"
+    recommended_title: "Recommended Tourist Spots"
+    recommended_description: "Hiroshima Prefecture has many more hidden attractions waiting to be discovered."
+    no_image: "No image available"
+    category_label: "Category: "
+    detail_link: "View Details →"
+    no_recommendations: "There are currently no recommended tourist spots."
+    more_recommendations: "Explore More Recommended Spots →"
+    about_title: "Discover New Attractions in Hiroshima"
+    about_description: "We introduce various tourist destinations throughout Hiroshima Prefecture, beyond Miyajima and the Atomic Bomb Dome. Why not discover a side of Hiroshima you haven't seen before?"
+    footer: "© 2026 Discover Hiroshima!"
+
+  recommendations:
+    title: "Recommended Tourist Spots"
+    description: "Discover the many attractions of Hiroshima."
+    no_image: "No image available"
+    no_spots: "There are currently no recommended tourist spots."
+    detail: "View Details"
+    all_spots: "View All Tourist Spots"
+
+  spots:
+    back_to: "Back to %{label} Page"
+    no_image: "No image available"
+    about: "About This Tourist Spot"
+    reviews: "Reviews"
+    average_rating: "Average Rating"
+    review_count:
+      one: "%{count} review"
+      other: "%{count} reviews"
+    no_reviews: "There are no reviews yet."
+    rating: "Rating"
+    posted_on: "Posted on: "
+    post_review: "Write a Review"
+
+    index_title: "Tourist Spots"
+    index_description: "Explore various tourist destinations throughout Hiroshima Prefecture."
+    keyword_label: "Place Name"
+    keyword_placeholder: "Enter a place name"
+    category_label: "Category: "
+    all_categories: "All"
+    search_button: "Search"
+    detail_link: "View Details →"
+    no_matching_spots: "No tourist spots match your search."
+    back_home: "Home"
+    back_index: "Tourist Spots"
+
+  reviews:
+    new_title: "Write a Review"
+    spot_label: "Tourist Spot: "
+    input_error: "Please check your input."
+    rating_label: "Rating"
+    rating_5: "5 (Excellent)"
+    rating_prompt: "Select a rating"
+    comment_label: "Comment"
+    confirm_button: "Review Your Input"
+    back_to_spot: "Back to Tourist Spot Details"
+    confirm_title: "Confirm Your Review"
+    submit_button: "Submit Review"
+    edit_button: "Edit Review"
+    completed_title: "Review Submitted"
+    completed_message: "Your review has been submitted. Thank you!"
+
+  activerecord:
+    attributes:
+      review:
+        rating: "Rating"
+        comment: "Comment"
+    errors:
+      models:
+        review:
+          attributes:
+            rating:
+              inclusion: "must be between 1 and 5"
+            comment:
+              blank: "can't be blank"
+

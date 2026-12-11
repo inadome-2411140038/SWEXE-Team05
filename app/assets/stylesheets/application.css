@@ -1220,3 +1220,247 @@ a {
     padding: 16px;
   }
 }
+
+
+/* ========================================
+   おすすめ観光地ページ UI改善
+======================================== */
+
+.recommendations-page {
+  background-color: #f7fafc;
+  padding-top: 45px;
+}
+
+.recommendations-page .main-content {
+  max-width: 1100px;
+  padding: 0 28px 70px;
+}
+
+/* ページ見出し */
+.recommendations-page .section-heading {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.recommendations-page .section-heading h1 {
+  margin: 0 0 14px;
+  color: #245f87;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+}
+
+.recommendations-page .section-heading p {
+  margin: 0;
+  color: #687782;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* おすすめ一覧 */
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* 各観光地 */
+.recommendation-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  background-color: #fff;
+  border: 1px solid #e0eaf0;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(36, 95, 135, 0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.recommendation-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(36, 95, 135, 0.12);
+}
+
+/* 番号 */
+.recommendation-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(36, 95, 135, 0.92);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 画像 */
+.recommendation-image {
+  min-height: 280px;
+  overflow: hidden;
+  background-color: #e9f3f8;
+}
+
+.recommendation-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.recommendation-item:hover .recommendation-image img {
+  transform: scale(1.03);
+}
+
+.recommendation-image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b8799;
+  font-size: 15px;
+}
+
+/* 紹介文 */
+.recommendation-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 38px;
+}
+
+.recommendation-category {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  background-color: #e9f3f8;
+  color: #245f87;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.recommendation-info h2 {
+  margin: 0 0 18px;
+  color: #245f87;
+  font-size: 25px;
+  line-height: 1.5;
+}
+
+.recommendation-description {
+  margin: 0;
+  color: #596873;
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-wrap;
+}
+
+/* 詳細リンク */
+.recommendation-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: 25px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #287eae;
+  color: #287eae;
+  font-size: 14px;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.recommendation-detail-link:hover {
+  color: #174f73;
+}
+
+/* おすすめがない場合 */
+.recommendations-empty {
+  padding: 50px 20px;
+  text-align: center;
+  color: #687782;
+  background-color: #fff;
+  border: 1px solid #e0eaf0;
+  border-radius: 10px;
+}
+
+/* 一覧へのリンク */
+.recommendations-more {
+  margin-top: 45px;
+  text-align: center;
+}
+
+.recommendations-more a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 38px;
+  border: 1px solid #287eae;
+  border-radius: 30px;
+  color: #287eae;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.recommendations-more a:hover {
+  background-color: #287eae;
+  color: #fff;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 768px) {
+  .recommendations-page {
+    padding-top: 30px;
+  }
+
+  .recommendations-page .main-content {
+    padding: 0 16px 50px;
+  }
+
+  .recommendations-page .section-heading h1 {
+    font-size: 25px;
+  }
+
+  .recommendations-list {
+    gap: 22px;
+  }
+
+  .recommendation-item {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation-image,
+  .recommendation-image img,
+  .recommendation-image-placeholder {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .recommendation-info {
+    padding: 25px 22px;
+  }
+
+  .recommendation-info h2 {
+    font-size: 21px;
+  }
+
+  .recommendation-number {
+    width: 40px;
+    height: 40px;
+    top: 12px;
+    left: 12px;
+  }
+}

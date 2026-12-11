@@ -1,3 +1,4 @@
+
 class SpotsController < ApplicationController
   def index
     @categories = Category.all
@@ -16,13 +17,17 @@ class SpotsController < ApplicationController
     @spot = Spot.find(params[:id])
     @reviews = @spot.reviews.order(created_at: :desc)
 
-    # 詳細ページへの移動元によって戻り先を変更
-    if params[:from] == "home"
-      @back_path = root_path
-      @back_label = "トップページ"
+    # 詳細ページへ移動する直前のページを取得
+    previous_url = request.referer
+    @back_path = url_from(previous_url) || spots_path
+
+    # 戻り先のページ名を判定
+    if previous_url.present? && previous_url.include?(recommendations_path)
+      @back_label = t("site.categories")
+    elsif previous_url.present? && previous_url.include?(root_path)
+      @back_label = t("site.home")
     else
-      @back_path = spots_path
-      @back_label = "観光スポット一覧"
+      @back_label = t("site.spots")
     end
   end
 end
