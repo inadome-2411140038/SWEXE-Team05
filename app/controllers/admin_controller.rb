@@ -1,4 +1,43 @@
 class AdminController < ApplicationController
+  before_action :require_admin, except: [:login, :authenticate]
+
+  # ログイン画面
+  def login
+    if Admin.exists?(id: session[:admin_id])
+      redirect_to admin_index_path
+    end
+  end
+
+  # ログイン認証
+  def authenticate
+    admin = Admin.find_by(login_id: params[:login_id].to_s)
+
+    if admin && admin.authenticate(params[:password].to_s)
+      locale = session[:locale]
+      reset_session
+      session[:locale] = locale if locale.present?
+      session[:admin_id] = admin.id
+
+      redirect_to admin_index_path,
+                  notice: "ログインしました",
+                  status: :see_other
+    else
+      flash.now[:alert] = "ログインIDまたはパスワードが違います"
+      render :login, status: :unprocessable_entity
+    end
+  end
+
+  # ログアウト
+  def logout
+    locale = session[:locale]
+    reset_session
+    session[:locale] = locale if locale.present?
+
+    redirect_to admin_login_path,
+                notice: "ログアウトしました",
+                status: :see_other
+  end
+
   def index
   end
 
@@ -238,11 +277,22 @@ class AdminController < ApplicationController
 
   private
 
+  # 管理者ページへのアクセス制限
+  def require_admin
+    unless Admin.exists?(id: session[:admin_id])
+      redirect_to admin_login_path,
+                  alert: "ログインしてください",
+                  status: :see_other
+    end
+  end
+
   def spot_params
     params.require(:spot).permit(
       :name,
       :name_kana,
+      :name_en,
       :description,
+      :description_en,
       :image,
       :category_id,
       :recommended,
