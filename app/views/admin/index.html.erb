@@ -1,5 +1,16 @@
 <h1>管理者ページ</h1>
 
+<p style="color: green;"><%= notice %></p>
+
+<p>
+  ログイン中：
+  <%= Admin.find(session[:admin_id]).login_id %>
+</p>
+
+<%= button_to "ログアウト",
+    admin_logout_path,
+    method: :delete %>
+
 <hr>
 
 <div>

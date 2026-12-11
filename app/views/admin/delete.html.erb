@@ -12,6 +12,11 @@
 </p>
 
 <p>
+  英語名：
+  <%= @spot.name_en.presence || "未登録" %>
+</p>
+
+<p>
   カテゴリ：
   <%= @spot.category.name %>
 </p>
@@ -24,6 +29,10 @@
 <h3>説明</h3>
 
 <%= simple_format(@spot.description) %>
+
+<h3>説明（英語）</h3>
+
+<%= simple_format(@spot.description_en.presence || "未登録") %>
 
 <hr>
 
