@@ -1,0 +1,7 @@
+one:
+  login_id: fixture_admin_one
+  password_digest: <%= BCrypt::Password.create("testpassword") %>
+
+two:
+  login_id: fixture_admin_two
+  password_digest: <%= BCrypt::Password.create("testpassword") %>

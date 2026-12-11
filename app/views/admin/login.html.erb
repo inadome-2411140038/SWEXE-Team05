@@ -1,0 +1,32 @@
+<h1>管理者ログイン</h1>
+
+<p style="color: green;"><%= notice %></p>
+<p style="color: red;"><%= alert %></p>
+
+<hr>
+
+<%= form_with url: admin_authenticate_path, method: :post do |f| %>
+
+  <div>
+    <%= f.label :login_id, "ログインID" %>
+    <%= f.text_field :login_id,
+        required: true,
+        autocomplete: "username" %>
+  </div>
+
+  <div>
+    <%= f.label :password, "パスワード" %>
+    <%= f.password_field :password,
+        required: true,
+        autocomplete: "current-password" %>
+  </div>
+
+  <div>
+    <%= f.submit "ログイン" %>
+  </div>
+
+<% end %>
+
+<hr>
+
+<%= link_to "一般ユーザー向けトップページへ", root_path %>

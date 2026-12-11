@@ -59,10 +59,12 @@
       <h3><%= spot.name %></h3>
 
       <p>ひらがな：<%= spot.name_kana %></p>
+      <p>英語名：<%= spot.name_en.presence || "未登録" %></p>
       <p>カテゴリ：<%= spot.category.name %></p>
       <p>おすすめ：<%= spot.recommended ? "あり" : "なし" %></p>
 
       <p><%= spot.description %></p>
+      <p>英語説明：<%= spot.description_en.presence || "未登録" %></p>
 
       <% if spot.image.attached? %>
         <%= image_tag spot.image, width: 200 %>

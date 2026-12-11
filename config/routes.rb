@@ -15,6 +15,11 @@ Rails.application.routes.draw do
 
   get "switch_locale/:locale", to: "application#switch_locale", as: :switch_locale
 
+  # 管理者ログイン・ログアウト
+  get "admin/login", to: "admin#login", as: :admin_login
+  post "admin/login", to: "admin#authenticate", as: :admin_authenticate
+  delete "admin/logout", to: "admin#logout", as: :admin_logout
+
   get "admin/index", to: "admin#index", as: :admin_index
   get "admin/spots", to: "admin#spots", as: :admin_spots
   get "admin/reviews", to: "admin#reviews", as: :admin_reviews
