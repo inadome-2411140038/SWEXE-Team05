@@ -1,12 +1,13 @@
+
 <div class="spot-detail-page">
   <main class="main-content">
     <div class="spot-detail-container">
 
-      <h1>レビュー投稿完了</h1>
+      <h1><%= t("reviews.completed_title") %></h1>
 
-      <p>レビューを投稿しました。ありがとうございます。</p>
+      <p><%= t("reviews.completed_message") %></p>
 
-      <%= link_to "観光スポット詳細に戻る", spot_path(@spot) %>
+      <%= link_to t("reviews.back_to_spot"), spot_path(@spot) %>
 
     </div>
   </main>

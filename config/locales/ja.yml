@@ -1,3 +1,4 @@
+
 ja:
   site:
     title: "ひろしま観光発見！"
@@ -7,3 +8,85 @@ ja:
     about: "このサイトについて"
     hero_title: "まだ知らない広島を見つけよう。"
     hero_description: "広島の魅力を、もっと。"
+    language: "言語"
+  
+  recommendations:
+    title: "おすすめ観光地"
+    description: "広島の魅力あふれる観光地をご紹介します。"
+    no_image: "画像なし"
+    no_spots: "現在、おすすめ観光地は登録されていません。"
+    detail: "詳細を見る"
+    all_spots: "観光地一覧を見る"
+
+  spots:
+    back_to: "%{label}ページに戻る"
+    no_image: "画像は登録されていません。"
+    about: "観光スポットについて"
+    reviews: "レビュー"
+    average_rating: "平均評価"
+    review_count: "%{count}件のレビュー"
+    no_reviews: "まだレビューはありません。"
+    rating: "評価"
+    posted_on: "投稿日："
+    post_review: "レビューを投稿する"
+    index_title: "観光スポット一覧"
+    index_description: "広島県内のさまざまな観光スポットを探してみましょう。"
+    keyword_label: "観光地名"
+    keyword_placeholder: "観光地名を入力"
+    category_label: "カテゴリー："
+    all_categories: "すべて"
+    search_button: "検索"
+    detail_link: "詳細を見る →"
+    no_matching_spots: "該当する観光スポットはありません。"
+    back_home: "トップページ"
+    back_index: "観光スポット一覧"
+  
+  home:
+    hero_image_alt: "宮島の厳島神社と大鳥居"
+    search_title: "広島の観光地を探す"
+    search_description: "気になる場所やキーワードから観光地を探してみましょう。"
+    search_placeholder: "観光地名・キーワードを入力"
+    search_button: "検索"
+    category_title: "ジャンルから探す"
+    category_description: "興味のあるジャンルから観光地を見つけよう。"
+    category_search: "%{category}の観光地を探す"
+    recommended_title: "おすすめ観光地"
+    recommended_description: "広島県には、まだまだ知られていない魅力がたくさんあります。"
+    no_image: "画像なし"
+    category_label: "カテゴリー："
+    detail_link: "詳細を見る →"
+    no_recommendations: "現在、おすすめ観光地は登録されていません。"
+    more_recommendations: "おすすめ観光地をもっと見る →"
+    about_title: "広島の新しい魅力を発見しよう"
+    about_description: "宮島や原爆ドームだけではない、広島県内のさまざまな観光地を紹介しています。あなたの知らない広島を見つけてみませんか？"
+    footer: "© 2026 ひろしま観光発見！"
+
+  reviews:
+    new_title: "レビューを投稿する"
+    spot_label: "観光地："
+    input_error: "入力内容を確認してください。"
+    rating_label: "評価"
+    rating_5: "5（最高）"
+    rating_prompt: "評価を選択してください"
+    comment_label: "コメント"
+    confirm_button: "入力内容を確認する"
+    back_to_spot: "観光スポット詳細に戻る"
+    confirm_title: "レビュー内容の確認"
+    submit_button: "この内容で投稿する"
+    edit_button: "入力内容を修正する"
+    completed_title: "レビュー投稿完了"
+    completed_message: "レビューを投稿しました。ありがとうございます。"
+
+  activerecord:
+    attributes:
+      review:
+        rating: "評価"
+        comment: "コメント"
+    errors:
+      models:
+        review:
+          attributes:
+            rating:
+              inclusion: "は1～5の範囲で選択してください"
+            comment:
+              blank: "を入力してください"

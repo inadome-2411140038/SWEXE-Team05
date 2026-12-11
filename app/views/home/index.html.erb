@@ -1,9 +1,10 @@
+
 <div class="top-page">
 
   <!-- メインビジュアル -->
   <section class="hero">
     <img src="/images/miyajima.jpg"
-         alt="宮島の厳島神社と大鳥居"
+         alt="<%= t('home.hero_image_alt') %>"
          class="hero-image">
 
     <div class="hero-message">
@@ -17,21 +18,21 @@
 
     <!-- 検索エリア -->
     <section class="search-section">
-      <h2>広島の観光地を探す</h2>
-      <p>気になる場所やキーワードから観光地を探してみましょう。</p>
+      <h2><%= t("home.search_title") %></h2>
+      <p><%= t("home.search_description") %></p>
 
       <%= form_with url: spots_path, method: :get, class: "search-box" do |f| %>
         <%= f.text_field :keyword,
-            placeholder: "観光地名・キーワードを入力" %>
-        <%= f.submit "検索" %>
+            placeholder: t("home.search_placeholder") %>
+        <%= f.submit t("home.search_button") %>
       <% end %>
     </section>
 
     <!-- ジャンルから探す -->
     <section class="category-section" id="categories">
       <div class="section-heading">
-        <h2>ジャンルから探す</h2>
-        <p>興味のあるジャンルから観光地を見つけよう。</p>
+        <h2><%= t("home.category_title") %></h2>
+        <p><%= t("home.category_description") %></p>
       </div>
 
       <div class="category-list">
@@ -45,14 +46,15 @@
 
         <% @categories.each do |category| %>
           <% image_name = category_images[category.name] %>
+          <% category_name = t("category_names.#{category.name}", default: category.name) %>
 
           <%= link_to spots_path(category_id: category.id),
               class: "category-card",
               style: "background-image: url('#{asset_path("categories/#{image_name}")}')" do %>
 
             <div class="category-card-overlay">
-              <h3><%= category.name %></h3>
-              <p><%= category.name %>の観光地を探す</p>
+              <h3><%= category_name %></h3>
+              <p><%= t("home.category_search", category: category_name) %></p>
             </div>
 
           <% end %>
@@ -63,13 +65,15 @@
     <!-- おすすめ観光地 -->
     <section class="spots-section" id="spots">
       <div class="section-heading">
-        <h2>おすすめ観光地</h2>
-        <p>広島県には、まだまだ知られていない魅力がたくさんあります。</p>
+        <h2><%= t("home.recommended_title") %></h2>
+        <p><%= t("home.recommended_description") %></p>
       </div>
 
       <div class="spot-list">
         <% if @spots.any? %>
           <% @spots.each do |spot| %>
+            <% category_name = t("category_names.#{spot.category.name}", default: spot.category.name) %>
+
             <article class="spot-card">
               <% if spot.image.attached? %>
                 <%= image_tag spot.image,
@@ -77,38 +81,37 @@
                     alt: spot.name %>
               <% else %>
                 <div class="spot-image-placeholder">
-                  <span>画像なし</span>
+                  <span><%= t("home.no_image") %></span>
                 </div>
               <% end %>
 
               <div class="spot-info">
                 <h3><%= spot.name %></h3>
                 <p class="spot-location">
-                  カテゴリー：<%= spot.category.name %>
+                  <%= t("home.category_label") %><%= category_name %>
                 </p>
                 <p><%= spot.description %></p>
 
                 <!-- トップページから移動したことを判定する -->
-                <%= link_to "詳細を見る →", spot_path(spot, from: "home") %>
+                <%= link_to t("home.detail_link"), spot_path(spot, from: "home") %>
               </div>
             </article>
           <% end %>
         <% else %>
-          <p>現在、おすすめ観光地は登録されていません。</p>
+          <p><%= t("home.no_recommendations") %></p>
         <% end %>
       </div>
 
       <div class="more-button">
-        <%= link_to "おすすめ観光地をもっと見る →", recommendations_path %>
+        <%= link_to t("home.more_recommendations"), recommendations_path %>
       </div>
     </section>
 
     <!-- サイトについて -->
     <section class="about-section" id="about">
-      <h2>広島の新しい魅力を発見しよう</h2>
+      <h2><%= t("home.about_title") %></h2>
       <p>
-        宮島や原爆ドームだけではない、広島県内のさまざまな観光地を紹介しています。
-        あなたの知らない広島を見つけてみませんか？
+        <%= t("home.about_description") %>
       </p>
     </section>
 
@@ -116,7 +119,8 @@
 
   <!-- フッター -->
   <footer class="site-footer">
-    <p>© 2026 ひろしま観光発見！</p>
+    <p><%= t("home.footer") %></p>
   </footer>
 
 </div>
+

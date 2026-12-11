@@ -6,7 +6,7 @@
 
       <!-- 元のページに戻る -->
       <div class="spot-detail-breadcrumb">
-        <%= link_to "← #{@back_label}に戻る", @back_path %>
+        <%= link_to t("spots.back_to", label: @back_label), @back_path %>
       </div>
 
       <!-- 観光スポット名 -->
@@ -25,20 +25,20 @@
               alt: @spot.name %>
         <% else %>
           <div class="spot-detail-no-image">
-            <p>画像は登録されていません。</p>
+            <p><%= t("spots.no_image") %></p>
           </div>
         <% end %>
       </div>
 
       <!-- 観光スポットの説明 -->
       <section class="spot-detail-description">
-        <h2>観光スポットについて</h2>
+        <h2><%= t("spots.about") %></h2>
         <%= simple_format(@spot.description) %>
       </section>
 
       <!-- レビュー -->
       <section class="spot-reviews">
-        <h2>レビュー</h2>
+        <h2><%= t("spots.reviews") %></h2>
 
         <% if notice.present? %>
           <p class="review-notice"><%= notice %></p>
@@ -48,17 +48,17 @@
         <div class="review-summary">
           <% if @reviews.any? %>
             <p class="review-average">
-              平均評価
+              <%= t("spots.average_rating") %>
               <strong>
                 <%= number_with_precision(@reviews.average(:rating), precision: 1) %>
               </strong>
               <span>/ 5</span>
             </p>
             <p class="review-count">
-              <%= @reviews.size %>件のレビュー
+              <%= t("spots.review_count", count: @reviews.size) %>
             </p>
           <% else %>
-            <p class="review-empty">まだレビューはありません。</p>
+            <p class="review-empty"><%= t("spots.no_reviews") %></p>
           <% end %>
         </div>
 
@@ -67,7 +67,7 @@
           <% @reviews.each do |review| %>
             <article class="review-card">
               <p class="review-rating">
-                <span>評価</span>
+                <span><%= t("spots.rating") %></span>
                 <strong>
                   <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
                 </strong>
@@ -81,7 +81,7 @@
               </div>
 
               <small>
-                投稿日：<%= review.created_at.strftime("%Y年%m月%d日") %>
+                <%= t("spots.posted_on") %><%= review.created_at.strftime("%Y年%m月%d日") %>
               </small>
             </article>
           <% end %>
@@ -89,7 +89,7 @@
 
         <!-- レビュー投稿画面へのリンク -->
         <div class="review-post-link">
-          <%= link_to "レビューを投稿する",
+          <%= link_to t("spots.post_review"),
               new_spot_review_path(@spot) %>
         </div>
 
@@ -97,10 +97,11 @@
 
       <!-- 元のページに戻る -->
       <div class="spot-detail-back">
-        <%= link_to "← #{@back_label}に戻る", @back_path %>
+        <%= link_to t("spots.back_to", label: @back_label), @back_path %>
       </div>
 
     </div>
 
   </main>
 </div>
+

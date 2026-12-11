@@ -1,39 +1,51 @@
 
 <div class="recommendations-page">
 
-  <!-- ページタイトル -->
   <main class="main-content">
+
     <section class="section-heading">
-      <h1>おすすめ観光地</h1>
-      <p>広島の魅力あふれる観光地をご紹介します。</p>
+      <h1><%= t("recommendations.title") %></h1>
+      <p><%= t("recommendations.description") %></p>
     </section>
 
-    <!-- おすすめ観光地一覧 -->
-    <div class="spot-list">
+    <div class="recommendations-list">
 
       <% if @spots.any? %>
 
-        <% @spots.each do |spot| %>
-          <article class="spot-card">
+        <% @spots.each_with_index do |spot, index| %>
+          <article class="recommendation-item">
 
-            <% if spot.image.attached? %>
-              <%= image_tag spot.image, class: "spot-image" %>
-            <% else %>
-              <div class="spot-image-placeholder">
-                画像なし
-              </div>
-            <% end %>
+            <div class="recommendation-number">
+              <span><%= format("%02d", index + 1) %></span>
+            </div>
 
-            <div class="spot-info">
-              <h2><%= spot.name %></h2>
+            <div class="recommendation-image">
+              <% if spot.image.attached? %>
+                <%= image_tag spot.image, alt: spot.name %>
+              <% else %>
+                <div class="recommendation-image-placeholder">
+                  <%= t("recommendations.no_image") %>
+                </div>
+              <% end %>
+            </div>
 
-              <p class="spot-category">
+            <div class="recommendation-info">
+
+              <p class="recommendation-category">
                 <%= spot.category.name %>
               </p>
 
-              <p><%= spot.description %></p>
+              <h2><%= spot.name %></h2>
 
-              <%= link_to "詳細を見る →", spot_path(spot, from: "home") %>
+              <p class="recommendation-description">
+                <%= spot.description %>
+              </p>
+
+              <%= link_to spot_path(spot, from: "home"), class: "recommendation-detail-link" do %>
+                <%= t("recommendations.detail") %>
+                <span aria-hidden="true">→</span>
+              <% end %>
+
             </div>
 
           </article>
@@ -41,19 +53,23 @@
 
       <% else %>
 
-        <p>現在、おすすめ観光地は登録されていません。</p>
+        <p class="recommendations-empty">
+          <%= t("recommendations.no_spots") %>
+        </p>
 
       <% end %>
 
     </div>
 
-    <div class="more-button">
-      <%= link_to "観光地一覧を見る →", spots_path %>
+    <div class="recommendations-more">
+      <%= link_to spots_path do %>
+        <%= t("recommendations.all_spots") %>
+        <span aria-hidden="true">→</span>
+      <% end %>
     </div>
 
   </main>
 
-  <!-- フッター -->
   <footer class="site-footer">
     <p>© 2026 ひろしま観光発見！</p>
   </footer>
