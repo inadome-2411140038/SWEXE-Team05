@@ -1,16 +1,16 @@
 <h1>観光スポット管理</h1>
 
-<p><%= notice %></p>
+<% if notice.present? %><p class="admin-notice"><%= notice %></p><% end %>
 
 <p><%= link_to "管理者トップページに戻る", admin_index_path %></p>
 
-<%= link_to "新しいスポットを登録", admin_new_path %>
+<%= link_to "新しいスポットを登録", admin_new_path, class: "admin-button" %>
 
 <hr>
 
 <h2>登録済みスポット一覧</h2>
 
-<%= form_with url: admin_spots_path, method: :get do |f| %>
+<%= form_with url: admin_spots_path, method: :get, class: "admin-filter" do |f| %>
   <div>
     <%= f.label :keyword, "スポット名" %>
     <%= f.text_field :keyword, value: params[:keyword], placeholder: "漢字・ひらがなで検索" %>
@@ -54,8 +54,9 @@
 <hr>
 
 <% if @spots.any? %>
+  <div class="admin-spot-grid">
   <% @spots.each do |spot| %>
-    <div>
+    <article class="admin-panel admin-spot">
       <h3><%= spot.name %></h3>
 
       <p>ひらがな：<%= spot.name_kana %></p>
@@ -74,13 +75,13 @@
       <p>最終更新日時：<%= spot.updated_at.localtime.strftime("%Y/%m/%d %H:%M") %></p>
 
       <p>
-        <%= link_to "編集", admin_edit_path(spot.id) %>
-        <%= link_to "削除", admin_delete_path(spot.id) %>
+        <%= link_to "編集", admin_edit_path(spot.id), class: "admin-button" %>
+        <%= link_to "削除", admin_delete_path(spot.id), class: "admin-danger" %>
       </p>
 
-      <hr>
-    </div>
+    </article>
   <% end %>
+</div>
 <% else %>
   <p>該当するスポットはありません。</p>
 <% end %>

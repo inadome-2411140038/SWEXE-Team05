@@ -1,9 +1,14 @@
+require "digest"
+
 class AdminController < ApplicationController
+  layout "admin"
+  helper_method :current_admin
   before_action :require_admin, except: [:login, :authenticate]
+  before_action :require_master, only: [:new_account, :create_account, :delete_account, :destroy_account]
 
   # ログイン画面
   def login
-    if Admin.exists?(id: session[:admin_id])
+    if current_admin.present?
       redirect_to admin_index_path
     end
   end
@@ -17,6 +22,7 @@ class AdminController < ApplicationController
       reset_session
       session[:locale] = locale if locale.present?
       session[:admin_id] = admin.id
+      session[:admin_password_token] = password_token(admin)
 
       redirect_to admin_index_path,
                   notice: "ログインしました",
@@ -275,11 +281,112 @@ class AdminController < ApplicationController
                 status: :see_other
   end
 
+  # 管理者アカウント管理
+  def accounts
+    @admins = current_admin.master? ? Admin.order(:login_id) : Admin.where(id: current_admin.id)
+  end
+
+  def new_account
+    @account = Admin.new
+  end
+
+  def create_account
+    @account = Admin.new(account_params.merge(role: "admin"))
+    if confirm_operator(@account) && confirm_new_password(@account, account_params) && @account.save
+      redirect_to admin_accounts_path, notice: "アカウントを登録しました", status: :see_other
+    else
+      render :new_account, status: :unprocessable_entity
+    end
+  end
+
+  def edit_account
+    @account = editable_accounts.find(params[:id])
+  end
+
+  def update_account
+    @account = editable_accounts.find(params[:id])
+    attributes = account_params
+    if attributes[:password].blank? && attributes[:password_confirmation].blank?
+      attributes = attributes.except(:password, :password_confirmation)
+    end
+    if confirm_operator(@account) && confirm_new_password(@account, attributes) && @account.update(attributes)
+      if @account.id == current_admin.id
+        locale = session[:locale]
+        reset_session
+        session[:locale] = locale if locale.present?
+        session[:admin_id] = @account.id
+        session[:admin_password_token] = password_token(@account)
+      end
+      redirect_to admin_accounts_path, notice: "アカウントを更新しました", status: :see_other
+    else
+      render :edit_account, status: :unprocessable_entity
+    end
+  end
+
+  def delete_account
+    @account = Admin.find(params[:id])
+    if @account.master? || @account.id == current_admin.id
+      redirect_to admin_accounts_path, alert: "このアカウントは削除できません", status: :see_other
+    end
+  end
+
+  def destroy_account
+    @account = Admin.find(params[:id])
+    if @account.master? || @account.id == current_admin.id
+      redirect_to admin_accounts_path, alert: "このアカウントは削除できません", status: :see_other
+    elsif confirm_operator(@account) && Admin.where(id: @account.id, role: "admin").where("(SELECT COUNT(*) FROM admins) > 1").delete_all == 1
+      redirect_to admin_accounts_path, notice: "アカウントを削除しました", status: :see_other
+    else
+      @account.errors.add(:base, "アカウントを削除できませんでした") if @account.errors.empty?
+      render :delete_account, status: :unprocessable_entity
+    end
+  end
+
   private
+
+  def require_master
+    unless current_admin.master?
+      redirect_to admin_accounts_path, alert: "マスター管理者のみ操作できます", status: :see_other
+    end
+  end
+
+  def editable_accounts
+    current_admin.master? ? Admin.where(role: "admin").or(Admin.where(id: current_admin.id)) : Admin.where(id: current_admin.id)
+  end
+
+  def password_token(admin)
+    Digest::SHA256.hexdigest(admin.password_digest)
+  end
+
+  def current_admin
+    return @current_admin if defined?(@current_admin)
+    admin = Admin.find_by(id: session[:admin_id])
+    @current_admin = admin if admin && ActiveSupport::SecurityUtils.secure_compare(
+      session[:admin_password_token].to_s, password_token(admin)
+    )
+  end
+
+  def confirm_operator(account)
+    return true if current_admin.authenticate(params[:current_password].to_s)
+    account.errors.add(:base, "操作する管理者の現在のパスワードが違います")
+    false
+  end
+
+  def confirm_new_password(account, attributes)
+    return true unless attributes.key?(:password) || attributes.key?(:password_confirmation)
+    return true if attributes[:password].present? && attributes[:password] == attributes[:password_confirmation]
+    account.errors.add(:base, "新しいパスワードと確認入力を一致させてください")
+    false
+  end
+
+  def account_params
+    params.require(:admin).permit(:login_id, :password, :password_confirmation)
+  end
+
 
   # 管理者ページへのアクセス制限
   def require_admin
-    unless Admin.exists?(id: session[:admin_id])
+    unless current_admin.present?
       redirect_to admin_login_path,
                   alert: "ログインしてください",
                   status: :see_other

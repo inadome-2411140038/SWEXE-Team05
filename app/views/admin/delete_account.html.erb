@@ -1,0 +1,16 @@
+<h1>アカウント削除の確認</h1>
+<%= link_to "アカウント一覧へ戻る", admin_accounts_path %>
+<% if @account.errors.any? %>
+  <div class="admin-alert"><ul>
+    <% @account.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+  </ul></div>
+<% end %>
+<p class="admin-alert">以下の管理者アカウントを削除します。この操作は取り消せません。</p>
+<p>ログインID：<strong><%= @account.login_id %></strong></p>
+<%= form_with url: admin_destroy_account_path(@account), method: :delete, class: "admin-account-form" do %>
+  <div>
+    <%= label_tag :current_password, "操作する管理者（自分）の現在のパスワード" %>
+    <%= password_field_tag :current_password, nil, required: true, autocomplete: "current-password" %>
+  </div>
+  <%= submit_tag "削除する", class: "admin-danger" %>
+<% end %>
