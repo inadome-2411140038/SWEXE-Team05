@@ -1,0 +1,52 @@
+/* 管理者専用。一般公開ページには適用しない */
+.admin-ui, .admin-ui * { box-sizing: border-box; }
+.admin-ui { margin: 0; background: #f1f5f9; color: #243449; font: 15px/1.65 "Noto Sans JP", sans-serif; }
+.admin-ui a { color: #245b88; text-decoration: none; }
+.admin-ui a:hover { text-decoration: underline; }
+.admin-ui h1 { font-size: 28px; margin: 0 0 20px; }
+.admin-ui h2 { font-size: 20px; margin: 16px 0; }
+.admin-ui h3 { font-size: 17px; }
+.admin-ui p { overflow-wrap: anywhere; }
+.admin-ui hr { border: 0; border-top: 1px solid #dce4ed; margin: 24px 0; }
+.admin-ui .admin-header { background: #172b42; color: white; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.admin-ui .admin-brand { color: white; font-size: 20px; font-weight: bold; }
+.admin-ui .admin-actions { display: flex; align-items: center; gap: 16px; }
+.admin-ui .admin-shell { display: grid; grid-template-columns: 220px minmax(0,1fr); min-height: calc(100vh - 75px); }
+.admin-ui .admin-nav { background: white; padding: 24px 14px; border-right: 1px solid #dce4ed; }
+.admin-ui .admin-nav a { display: block; padding: 12px; margin-bottom: 6px; border-radius: 6px; font-weight: bold; }
+.admin-ui .admin-nav a:hover { background: #e8eff7; }
+.admin-ui .admin-main { padding: 30px; min-width: 0; }
+.admin-ui .admin-panel, .admin-ui .admin-login { background: white; border: 1px solid #dce4ed; border-radius: 12px; padding: 24px; box-shadow: 0 3px 12px #172b4209; }
+.admin-ui .admin-dashboard, .admin-ui .admin-spot-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 20px; }
+.admin-ui .admin-panel h2, .admin-ui .admin-panel h3 { margin-top: 0; }
+.admin-ui .admin-login { width: min(440px, calc(100% - 32px)); margin: 10vh auto 32px; }
+.admin-ui form:not(.button_to) { background: white; border: 1px solid #dce4ed; border-radius: 10px; padding: 22px; margin: 16px 0; }
+.admin-ui form:not(.button_to) > div { margin-bottom: 16px; min-width: 0; }
+.admin-ui label { display: block; font-weight: bold; margin-bottom: 6px; }
+.admin-ui input, .admin-ui select, .admin-ui textarea, .admin-ui button { font: inherit; }
+.admin-ui input[type=text], .admin-ui input[type=password], .admin-ui select, .admin-ui textarea { width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid #aebdcd; border-radius: 6px; background: white; color: #243449; }
+.admin-ui textarea { min-height: 120px; resize: vertical; }
+.admin-ui input[type=file] { max-width: 100%; }
+.admin-ui input[type=checkbox] + label { display: inline; }
+.admin-ui .admin-button, .admin-ui button, .admin-ui input[type=submit], .admin-ui .admin-danger { display: inline-block; padding: 9px 16px; border: 1px solid transparent; border-radius: 6px; background: #245b88; color: white; cursor: pointer; font-weight: bold; text-decoration: none; }
+.admin-ui .admin-danger { background: #a82b35; color: white; }
+.admin-ui .admin-secondary { background: white; color: #172b42; }
+.admin-ui .admin-button:hover, .admin-ui button:hover, .admin-ui input[type=submit]:hover, .admin-ui .admin-danger:hover { filter: brightness(.9); text-decoration: none; }
+.admin-ui :focus-visible { outline: 3px solid #5c9ed4; outline-offset: 2px; }
+.admin-ui .admin-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.admin-ui .admin-filter > div { flex: 1 1 170px; margin-bottom: 0 !important; }
+.admin-ui .admin-notice, .admin-ui .admin-alert { padding: 12px 16px; border-radius: 6px; background: #e3f4e9; color: #205b39; }
+.admin-ui .admin-alert { background: #fce8e8; color: #942632; }
+.admin-ui .admin-table-wrap { overflow-x: auto; margin: 16px 0; background: white; border: 1px solid #dce4ed; border-radius: 8px; }
+.admin-ui table { width: 100%; border-collapse: collapse; }
+.admin-ui th, .admin-ui td { padding: 12px; text-align: left; border-bottom: 1px solid #dce4ed; vertical-align: top; overflow-wrap: anywhere; }
+.admin-ui th { background: #e8eff7; white-space: nowrap; }
+.admin-ui td p { margin: 0; }
+.admin-ui img { max-width: 100%; border-radius: 8px; }
+.admin-ui .admin-spot img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+@media (max-width: 760px) { .admin-ui .admin-shell { grid-template-columns: 1fr; } .admin-ui .admin-nav { display: flex; flex-wrap: wrap; padding: 8px; border-right: 0; } .admin-ui .admin-main { padding: 16px; } .admin-ui .admin-header { padding: 12px; } .admin-ui h1 { font-size: 23px; } }
+
+.admin-ui .admin-account-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.admin-ui .admin-account-form { max-width: 680px; }
+.admin-ui .admin-account-form .admin-help { color: #536579; font-size: 14px; }
+.admin-ui input[type=submit].admin-danger { background: #a82b35; }

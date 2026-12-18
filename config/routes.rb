@@ -20,6 +20,15 @@ Rails.application.routes.draw do
   post "admin/login", to: "admin#authenticate", as: :admin_authenticate
   delete "admin/logout", to: "admin#logout", as: :admin_logout
 
+  # 管理者アカウント管理
+  get "admin/accounts", to: "admin#accounts", as: :admin_accounts
+  get "admin/accounts/new", to: "admin#new_account", as: :admin_new_account
+  post "admin/accounts", to: "admin#create_account", as: :admin_create_account
+  get "admin/accounts/:id/edit", to: "admin#edit_account", as: :admin_edit_account
+  patch "admin/accounts/:id", to: "admin#update_account", as: :admin_update_account
+  get "admin/accounts/:id/delete", to: "admin#delete_account", as: :admin_delete_account
+  delete "admin/accounts/:id", to: "admin#destroy_account", as: :admin_destroy_account
+
   get "admin/index", to: "admin#index", as: :admin_index
   get "admin/spots", to: "admin#spots", as: :admin_spots
   get "admin/reviews", to: "admin#reviews", as: :admin_reviews

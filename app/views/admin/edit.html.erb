@@ -1,8 +1,10 @@
+<% if notice.present? %>
+  <p class="admin-notice"><%= notice %></p>
+<% end %>
 
 <h1>観光スポットの編集</h1>
-
 <% if @spot.errors.any? %>
-  <div>
+  <div class="admin-alert">
     <h3>入力内容を確認してください</h3>
 
     <ul>
@@ -103,6 +105,82 @@
 
 <% end %>
 
+<<<<<<< HEAD
+=======
+<hr>
+
+<h2>登録済みメイン画像</h2>
+
+<% if @spot.image.attached? && @spot.image.attachment.persisted? %>
+
+  <div>
+    <%= image_tag @spot.image, width: 250 %>
+
+    <p><%= @spot.image.filename %></p>
+
+    <%= button_to "メイン画像を削除",
+        admin_delete_image_path(@spot.id),
+        class: "admin-danger",
+        method: :delete,
+        form: {
+          data: {
+            turbo_confirm: "メイン画像を削除しますか？"
+          }
+        } %>
+  </div>
+
+<% else %>
+
+  <p>メイン画像は登録されていません。</p>
+
+<% end %>
+
+<hr>
+
+<h2>登録済み追加画像</h2>
+
+<% registered_images = @spot.sub_images.attachments.select(&:persisted?) %>
+
+<p>登録枚数：<%= registered_images.size %>枚</p>
+
+<% if registered_images.any? %>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+    <% registered_images.each do |image| %>
+
+      <div style="border: 1px solid #cccccc; padding: 10px;">
+
+        <%= image_tag image,
+            style: "width: 200px; height: 150px; object-fit: cover;" %>
+
+        <p><%= image.filename %></p>
+
+        <%= button_to "この画像を削除",
+            admin_delete_sub_image_path(@spot.id, image.id),
+            class: "admin-danger",
+        method: :delete,
+            form: {
+              data: {
+                turbo_confirm: "この追加画像を削除しますか？"
+              }
+            } %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+<% else %>
+
+  <p>追加画像は登録されていません。</p>
+
+<% end %>
+
+<hr>
+
+>>>>>>> main
 <p>
   <%= link_to "観光スポット管理に戻る", admin_spots_path %>
 </p>
