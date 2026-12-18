@@ -1,9 +1,9 @@
 <h1>観光スポットの編集</h1>
 
-<p><%= notice %></p>
+<% if notice.present? %><p class="admin-notice"><%= notice %></p><% end %>
 
 <% if @spot.errors.any? %>
-  <div>
+  <div class="admin-alert">
     <h3>入力内容を確認してください</h3>
 
     <ul>
@@ -97,6 +97,7 @@
 
     <%= button_to "メイン画像を削除",
         admin_delete_image_path(@spot.id),
+        class: "admin-danger",
         method: :delete,
         form: {
           data: {
@@ -134,7 +135,8 @@
 
         <%= button_to "この画像を削除",
             admin_delete_sub_image_path(@spot.id, image.id),
-            method: :delete,
+            class: "admin-danger",
+        method: :delete,
             form: {
               data: {
                 turbo_confirm: "この追加画像を削除しますか？"

@@ -1,0 +1,18 @@
+<h1>ID・パスワード変更</h1>
+<%= link_to "アカウント一覧へ戻る", admin_accounts_path %>
+<% if @account.errors.any? %>
+  <div class="admin-alert"><ul>
+    <% @account.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+  </ul></div>
+<% end %>
+<p>パスワードを変更しない場合は、新しいパスワードの2欄を空欄にしてください。</p>
+<%= form_with model: @account, url: admin_update_account_path(@account), method: :patch, class: "admin-account-form" do |f| %>
+  <div><%= f.label :login_id, "ログインID" %><%= f.text_field :login_id, required: true, autocomplete: "off" %></div>
+  <div><%= f.label :password, "新しいパスワード（8文字以上）" %><%= f.password_field :password, value: nil, required: false, minlength: 8, autocomplete: "new-password" %></div>
+  <div><%= f.label :password_confirmation, "新しいパスワード（確認）" %><%= f.password_field :password_confirmation, value: nil, required: false, autocomplete: "new-password" %></div>
+  <div>
+    <%= label_tag :current_password, "操作する管理者（自分）の現在のパスワード" %>
+    <%= password_field_tag :current_password, nil, required: true, autocomplete: "current-password" %>
+  </div>
+  <%= f.submit "更新" %>
+<% end %>

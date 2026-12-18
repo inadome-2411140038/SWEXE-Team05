@@ -1,0 +1,29 @@
+<h1>管理者アカウント管理</h1>
+<% if notice.present? %><p class="admin-notice"><%= notice %></p><% end %>
+<% if alert.present? %><p class="admin-alert"><%= alert %></p><% end %>
+<p>登録済みアカウント：<%= @admins.size %> 件</p>
+<% if current_admin.master? %>
+  <%= link_to "新規アカウント登録", admin_new_account_path, class: "admin-button" %>
+<% end %>
+<div class="admin-table-wrap">
+  <table>
+    <thead><tr><th>ログインID</th><th>権限</th><th>登録日時</th><th>操作</th></tr></thead>
+    <tbody>
+      <% @admins.each do |account| %>
+        <tr>
+          <td><%= account.login_id %><% if account.id == current_admin.id %>（ログイン中）<% end %></td>
+          <td><%= account.master? ? "マスター管理者" : "一般管理者" %></td>
+          <td><%= account.created_at.localtime.strftime("%Y/%m/%d %H:%M") %></td>
+          <td><div class="admin-account-actions">
+            <% if account.id == current_admin.id || (current_admin.master? && !account.master?) %>
+              <%= link_to "ID・パスワード変更", admin_edit_account_path(account), class: "admin-button" %>
+            <% end %>
+            <% if current_admin.master? && !account.master? && account.id != current_admin.id %>
+              <%= link_to "削除", admin_delete_account_path(account), class: "admin-danger" %>
+            <% end %>
+          </div></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

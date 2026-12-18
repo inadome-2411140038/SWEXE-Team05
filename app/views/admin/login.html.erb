@@ -1,7 +1,7 @@
 <h1>管理者ログイン</h1>
 
-<p style="color: green;"><%= notice %></p>
-<p style="color: red;"><%= alert %></p>
+<% if notice.present? %><p class="admin-notice"><%= notice %></p><% end %>
+<% if alert.present? %><p class="admin-alert"><%= alert %></p><% end %>
 
 <hr>
 

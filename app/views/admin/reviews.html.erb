@@ -1,7 +1,7 @@
 <h1>レビュー管理</h1>
 
-<p><%= notice %></p>
-<p><%= alert %></p>
+<% if notice.present? %><p class="admin-notice"><%= notice %></p><% end %>
+<% if alert.present? %><p class="admin-alert"><%= alert %></p><% end %>
 
 <p><%= link_to "管理者トップページに戻る", admin_index_path %></p>
 
@@ -19,7 +19,7 @@
 
 <h2>投稿済みレビュー一覧</h2>
 
-<%= form_with url: admin_reviews_path, method: :get do |f| %>
+<%= form_with url: admin_reviews_path, method: :get, class: "admin-filter" do |f| %>
   <div>
     <%= f.label :keyword, "スポット名" %>
     <%= f.text_field :keyword,
@@ -69,7 +69,7 @@
 <hr>
 
 <% if @reviews.any? %>
-  <table border="1" cellpadding="10">
+  <div class="admin-table-wrap"><table>
     <thead>
       <tr>
         <th>スポット名</th>
@@ -101,12 +101,12 @@
           </td>
 
           <td>
-            <%= link_to "削除", admin_delete_review_path(review.id) %>
+            <%= link_to "削除", admin_delete_review_path(review.id), class: "admin-danger" %>
           </td>
         </tr>
       <% end %>
     </tbody>
-  </table>
+  </table></div>
 <% else %>
   <p>該当するレビューはありません。</p>
 <% end %>

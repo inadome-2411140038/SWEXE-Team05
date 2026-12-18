@@ -1,30 +1,9 @@
-<h1>管理者ページ</h1>
-
-<p style="color: green;"><%= notice %></p>
-
-<p>
-  ログイン中：
-  <%= Admin.find(session[:admin_id]).login_id %>
-</p>
-
-<%= button_to "ログアウト",
-    admin_logout_path,
-    method: :delete %>
-
-<hr>
-
-<div>
-  <h2>観光スポット管理</h2>
-  <p>観光スポットの登録・編集・削除を行います。</p>
-
-  <%= link_to "観光スポット管理へ", admin_spots_path %>
-</div>
-
-<hr>
-
-<div>
-  <h2>レビュー管理</h2>
-  <p>観光スポットに投稿されたレビューを管理します。</p>
-
-  <%= link_to "レビュー管理へ", admin_reviews_path %>
+<h1>管理者ダッシュボード</h1>
+<% if notice.present? %><p class="admin-notice"><%= notice %></p><% end %>
+<% if alert.present? %><p class="admin-alert"><%= alert %></p><% end %>
+<div class="admin-dashboard">
+  <section class="admin-panel"><h2>観光スポット管理</h2><p>登録・編集・削除</p><%= link_to "管理画面へ", admin_spots_path, class: "admin-button" %></section>
+  <section class="admin-panel"><h2>レビュー管理</h2><p>レビューの検索・削除</p><%= link_to "管理画面へ", admin_reviews_path, class: "admin-button" %></section>
+  <section class="admin-panel"><h2>レビュー集計</h2><p>評価や投稿数の確認</p><%= link_to "管理画面へ", admin_review_statistics_path, class: "admin-button" %></section>
+  <section class="admin-panel"><h2>アカウント管理</h2><p>管理者ID・パスワードの管理</p><%= link_to "管理画面へ", admin_accounts_path, class: "admin-button" %></section>
 </div>

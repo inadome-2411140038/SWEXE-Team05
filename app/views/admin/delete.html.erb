@@ -83,6 +83,7 @@
 
 <%= button_to "削除する",
     admin_destroy_path(@spot.id),
+    class: "admin-danger",
     method: :delete,
     form: {
       data: {
