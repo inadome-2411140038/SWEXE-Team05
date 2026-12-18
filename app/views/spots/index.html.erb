@@ -39,6 +39,10 @@
       <div class="spot-list">
         <% if @spots.any? %>
           <% @spots.each do |spot| %>
+            <%
+              spot_name = I18n.locale == :en && spot.name_en.present? ? spot.name_en : spot.name
+              spot_description = I18n.locale == :en && spot.description_en.present? ? spot.description_en : spot.description
+            %>
             <% category_name = t(
               "category_names.#{spot.category.name}",
               default: spot.category.name
@@ -56,12 +60,12 @@
               <% end %>
 
               <div class="spot-info">
-                <h3><%= spot.name %></h3>
+                <h3><%= spot_name %></h3>
                 <p class="spot-location">
                   <%= t("spots.category_label") %><%= category_name %>
                 </p>
-                <p><%= spot.description %></p>
-                <%= link_to t("spots.detail_link"), spot_path(spot) %>
+                <p><%= spot_description %></p>
+                <%= link_to t("spots.detail_link"), spot_path(spot, from: "spots") %>
               </div>
             </article>
           <% end %>

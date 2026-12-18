@@ -1464,3 +1464,163 @@ a {
     left: 12px;
   }
 }
+
+/* ========================================
+   観光スポット詳細：サブ写真
+======================================== */
+
+.spot-detail-sub-image {
+  width: calc(25% - 11px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #e9f3f8;
+}
+
+.spot-detail-sub-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 768px) {
+  .spot-detail-sub-image {
+    width: calc(33.333% - 10px);
+  }
+}
+
+@media (max-width: 480px) {
+  .spot-detail-sub-image {
+    width: calc(50% - 7px);
+  }
+}
+
+
+/* ========================================
+   観光スポット詳細：サブ写真
+======================================== */
+
+.spot-detail-sub-image {
+  width: calc(25% - 12px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #e9f3f8;
+}
+
+.spot-detail-sub-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.spot-detail-sub-image img:hover {
+  transform: scale(1.05);
+}
+
+/* タブレット */
+@media (max-width: 768px) {
+  .spot-detail-sub-image {
+    width: calc(33.333% - 11px);
+  }
+}
+
+
+/* ========================================
+   観光スポット詳細：サブ写真
+======================================== */
+
+.spot-detail-container .spot-detail-sub-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  margin: 20px 0 30px;
+}
+
+.spot-detail-container .spot-detail-sub-image {
+  flex: 0 0 calc(25% - 12px);
+  width: calc(25% - 12px);
+  height: 150px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #e9f3f8;
+}
+
+.spot-detail-container .spot-detail-sub-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* タブレット */
+@media (max-width: 768px) {
+  .spot-detail-container .spot-detail-sub-image {
+    flex-basis: calc(33.333% - 11px);
+  }
+}
+
+/* スマートフォン */
+@media (max-width: 480px) {
+  .spot-detail-container .spot-detail-sub-images {
+    gap: 10px;
+  }
+
+  .spot-detail-container .spot-detail-sub-image {
+    flex-basis: calc(50% - 5px);
+    height: 120px;
+  }
+}
+
+
+
+/* 画像クリック */
+.zoomable-image {
+  cursor: pointer;
+}
+
+/* 画像表示用の背景 */
+.image-lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+/* 中央に表示 */
+.image-lightbox.active {
+  display: flex;
+}
+
+/* 表示する画像 */
+.image-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 85vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+/* 閉じるボタン */
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+}

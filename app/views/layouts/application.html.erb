@@ -36,8 +36,8 @@
               <details>
                 <summary>🌐 <%= t("site.language") %> ▼</summary>
                 <div class="language-menu">
-                  <%= link_to "日本語", switch_locale_path(:ja) %>
-                  <%= link_to "English", switch_locale_path(:en) %>
+                  <%= link_to "日本語", switch_locale_path(:ja, return_to: request.fullpath) %>
+                  <%= link_to "English", switch_locale_path(:en, return_to: request.fullpath) %>
                 </div>
               </details>
             </div>

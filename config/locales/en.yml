@@ -101,3 +101,7 @@ en:
             comment:
               blank: "can't be blank"
 
+  date:
+    formats:
+      long: "%B %d, %Y"
+
