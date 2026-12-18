@@ -1,7 +1,11 @@
 
+<%
+  spot_name = I18n.locale == :en && @spot.name_en.present? ? @spot.name_en : @spot.name
+  spot_description = I18n.locale == :en && @spot.description_en.present? ? @spot.description_en : @spot.description
+%>
+
 <div class="spot-detail-page">
   <main class="main-content">
-
     <div class="spot-detail-container">
 
       <!-- 元のページに戻る -->
@@ -11,18 +15,21 @@
 
       <!-- 観光スポット名 -->
       <div class="spot-detail-heading">
-        <p class="spot-detail-category">
-          <%= @spot.category.name %>
-        </p>
-        <h1><%= @spot.name %></h1>
+        <% category_name = t(
+          "category_names.#{@spot.category.name}",
+          default: @spot.category.name
+        ) %>
+
+        <p class="spot-detail-category"><%= category_name %></p>
+        <h1><%= spot_name %></h1>
       </div>
 
-      <!-- 観光スポット画像 -->
+      <!-- メイン画像 -->
       <div class="spot-detail-image">
         <% if @spot.image.attached? %>
           <%= image_tag @spot.image,
-              class: "spot-detail-photo",
-              alt: @spot.name %>
+          class: "spot-detail-photo zoomable-image",
+          alt: spot_name %>
         <% else %>
           <div class="spot-detail-no-image">
             <p><%= t("spots.no_image") %></p>
@@ -30,10 +37,23 @@
         <% end %>
       </div>
 
+      <!-- サブ写真 -->
+      <% if @spot.sub_images.attached? %>
+        <div class="spot-detail-sub-images">
+          <% @spot.sub_images.each do |sub_image| %>
+            <div class="spot-detail-sub-image">
+              <%= image_tag sub_image,
+                  alt: spot_name,
+                  class: "zoomable-image" %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
       <!-- 観光スポットの説明 -->
       <section class="spot-detail-description">
         <h2><%= t("spots.about") %></h2>
-        <%= simple_format(@spot.description) %>
+        <%= simple_format(spot_description) %>
       </section>
 
       <!-- レビュー -->
@@ -81,7 +101,7 @@
               </div>
 
               <small>
-                <%= t("spots.posted_on") %><%= review.created_at.strftime("%Y年%m月%d日") %>
+                <%= t("spots.posted_on") %><%= l(review.created_at.to_date, format: :long) %>
               </small>
             </article>
           <% end %>
@@ -92,7 +112,6 @@
           <%= link_to t("spots.post_review"),
               new_spot_review_path(@spot) %>
         </div>
-
       </section>
 
       <!-- 元のページに戻る -->
@@ -101,7 +120,11 @@
       </div>
 
     </div>
-
   </main>
 </div>
 
+<!-- 画像拡大表示 -->
+<div class="image-lightbox" id="image-lightbox">
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <img src="" alt="" id="lightbox-image">
+</div>

@@ -1,6 +1,5 @@
-<h1>観光スポットの編集</h1>
 
-<p><%= notice %></p>
+<h1>観光スポットの編集</h1>
 
 <% if @spot.errors.any? %>
   <div>
@@ -14,9 +13,7 @@
   </div>
 <% end %>
 
-<%= form_with model: @spot,
-    url: admin_update_path(@spot.id),
-    method: :patch do |f| %>
+<%= form_with model: @spot, url: admin_update_path(@spot.id), method: :patch do |f| %>
 
   <div>
     <%= f.label :name, "スポット名" %>
@@ -45,7 +42,6 @@
 
   <div>
     <%= f.label :category_id, "カテゴリ" %>
-
     <%= f.collection_select :category_id,
         @categories, :id, :name,
         { prompt: "カテゴリを選択してください" } %>
@@ -58,21 +54,44 @@
 
   <hr>
 
-  <h2>メイン画像の変更</h2>
+  <h2>メイン画像</h2>
+
+  <% if @spot.image.attached? %>
+    <div>
+      <%= image_tag @spot.image, width: 200 %>
+      <%= button_to "メイン画像を削除",
+          admin_delete_image_path(@spot.id),
+          method: :delete,
+          data: { turbo_confirm: "メイン画像を削除しますか？" } %>
+    </div>
+  <% end %>
 
   <div>
-    <p>変更する場合のみ、新しい画像を選択してください。</p>
-
+    <p>新しいメイン画像を登録する場合は選択してください。</p>
     <%= f.file_field :image, accept: "image/*" %>
   </div>
 
   <hr>
 
-  <h2>追加画像の登録</h2>
+  <h2>追加画像</h2>
+
+  <% if @spot.sub_images.attached? %>
+    <div>
+      <% @spot.sub_images.each do |sub_image| %>
+        <div>
+          <%= image_tag sub_image, width: 150 %>
+
+          <%= button_to "この画像を削除",
+              admin_delete_sub_image_path(@spot.id, sub_image.id),
+              method: :delete,
+              data: { turbo_confirm: "この画像を削除しますか？" } %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 
   <div>
-    <p>既存の追加画像を残したまま、新しい画像を追加できます。</p>
-
+    <p>追加画像を選択できます。複数選択可能です。</p>
     <%= f.file_field :sub_images,
         multiple: true,
         accept: "image/*" %>
@@ -83,77 +102,6 @@
   <%= f.submit "更新する" %>
 
 <% end %>
-
-<hr>
-
-<h2>登録済みメイン画像</h2>
-
-<% if @spot.image.attached? && @spot.image.attachment.persisted? %>
-
-  <div>
-    <%= image_tag @spot.image, width: 250 %>
-
-    <p><%= @spot.image.filename %></p>
-
-    <%= button_to "メイン画像を削除",
-        admin_delete_image_path(@spot.id),
-        method: :delete,
-        form: {
-          data: {
-            turbo_confirm: "メイン画像を削除しますか？"
-          }
-        } %>
-  </div>
-
-<% else %>
-
-  <p>メイン画像は登録されていません。</p>
-
-<% end %>
-
-<hr>
-
-<h2>登録済み追加画像</h2>
-
-<% registered_images = @spot.sub_images.attachments.select(&:persisted?) %>
-
-<p>登録枚数：<%= registered_images.size %>枚</p>
-
-<% if registered_images.any? %>
-
-  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
-
-    <% registered_images.each do |image| %>
-
-      <div style="border: 1px solid #cccccc; padding: 10px;">
-
-        <%= image_tag image,
-            style: "width: 200px; height: 150px; object-fit: cover;" %>
-
-        <p><%= image.filename %></p>
-
-        <%= button_to "この画像を削除",
-            admin_delete_sub_image_path(@spot.id, image.id),
-            method: :delete,
-            form: {
-              data: {
-                turbo_confirm: "この追加画像を削除しますか？"
-              }
-            } %>
-
-      </div>
-
-    <% end %>
-
-  </div>
-
-<% else %>
-
-  <p>追加画像は登録されていません。</p>
-
-<% end %>
-
-<hr>
 
 <p>
   <%= link_to "観光スポット管理に戻る", admin_spots_path %>

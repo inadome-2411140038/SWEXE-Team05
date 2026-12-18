@@ -13,6 +13,10 @@
       <% if @spots.any? %>
 
         <% @spots.each_with_index do |spot, index| %>
+          <%
+            spot_name = I18n.locale == :en && spot.name_en.present? ? spot.name_en : spot.name
+            spot_description = I18n.locale == :en && spot.description_en.present? ? spot.description_en : spot.description
+          %>
           <article class="recommendation-item">
 
             <div class="recommendation-number">
@@ -31,14 +35,19 @@
 
             <div class="recommendation-info">
 
+              <% category_name = t(
+                "category_names.#{spot.category.name}",
+                default: spot.category.name
+              ) %>
+
               <p class="recommendation-category">
-                <%= spot.category.name %>
+                <%= category_name %>
               </p>
 
-              <h2><%= spot.name %></h2>
+              <h2><%= spot_name %></h2>
 
               <p class="recommendation-description">
-                <%= spot.description %>
+                <%= spot_description %>
               </p>
 
               <%= link_to spot_path(spot, from: "home"), class: "recommendation-detail-link" do %>
@@ -75,3 +84,4 @@
   </footer>
 
 </div>
+

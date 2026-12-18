@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :set_locale
 
+  
   def switch_locale
     locale = params[:locale].to_sym
 
@@ -8,8 +9,9 @@ class ApplicationController < ActionController::Base
       session[:locale] = locale
     end
 
-    redirect_back_or_to root_path
+    redirect_to url_from(params[:return_to]) || root_path
   end
+
 
   private
 
